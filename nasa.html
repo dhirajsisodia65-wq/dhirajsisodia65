@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASA – National Aeronautics and Space Administration</title>
+<style>
+  /* ===================== RESET & BASE ===================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --nasa-blue:   #0b3d91;
+    --nasa-red:    #fc3d21;
+    --nasa-white:  #ffffff;
+    --nasa-dark:   #0a0a0f;
+    --nasa-gray:   #1a1a2e;
+    --nasa-mid:    #16213e;
+    --nasa-accent: #4fc3f7;
+    --nasa-gold:   #ffd54f;
+    --text-light:  #e0e8f8;
+    --text-muted:  #8899bb;
+    --card-bg:     #0d1b3e;
+    --border:      rgba(79,195,247,0.18);
+    --font-display: 'Arial Narrow', Arial, sans-serif;
+    --font-body:   Arial, Helvetica, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--nasa-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  /* ===================== STARS BACKGROUND ===================== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 10% 15%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 70%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 80%, #fff 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 85%, rgba(255,255,255,.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===================== TOP UTILITY BAR ===================== */
+  .utility-bar {
+    background: #000;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: #aaa;
+    position: relative;
+    z-index: 100;
+  }
+  .utility-bar a { color: #ccc; margin-left: 14px; }
+  .utility-bar a:hover { color: var(--nasa-accent); }
+  .utility-left { display: flex; gap: 14px; }
+
+  /* ===================== HEADER / NAV ===================== */
+  header {
+    background: var(--nasa-blue);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: 0 2px 20px rgba(0,0,0,.6);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 72px;
+    gap: 32px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .logo-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #000;
+    border: 2px solid var(--nasa-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-circle::before {
+    content: '';
+    position: absolute;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #1a3a8c 0%, #000 70%);
+  }
+  .logo-circle::after {
+    content: 'NASA';
+    position: relative;
+    font-size: 9px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: .12em;
+    z-index: 1;
+  }
+  .logo-text { font-size: 13px; font-weight: 700; line-height: 1.2; color: #fff; }
+  .logo-text span { display: block; font-weight: 400; font-size: 10px; color: rgba(255,255,255,.7); }
+
+  .main-nav { display: flex; align-items: center; gap: 0; flex: 1; }
+  .main-nav > ul { display: flex; align-items: center; gap: 0; }
+  .main-nav > ul > li { position: relative; }
+  .main-nav > ul > li > a {
+    display: block;
+    padding: 0 18px;
+    height: 72px;
+    line-height: 72px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background .2s;
+  }
+  .main-nav > ul > li > a:hover,
+  .main-nav > ul > li:hover > a { background: rgba(255,255,255,.12); }
+  .main-nav > ul > li > a .caret { font-size: 9px; margin-left: 4px; }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 72px; left: 0;
+    min-width: 220px;
+    background: var(--nasa-blue);
+    border-top: 3px solid var(--nasa-red);
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    z-index: 200;
+  }
+  .main-nav > ul > li:hover .dropdown { display: block; }
+  .dropdown a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,.9);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    transition: background .15s, padding-left .15s;
+  }
+  .dropdown a:hover { background: rgba(255,255,255,.1); padding-left: 28px; color: var(--nasa-gold); }
+
+  .header-search { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .search-box input {
+    background: none;
+    border: none;
+    padding: 8px 14px;
+    color: #fff;
+    font-size: 13px;
+    width: 200px;
+    outline: none;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,.5); }
+  .search-box button {
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; margin-left: auto; }
+  .hamburger span { width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+  #menu-toggle { display: none; }
+  #menu-toggle:checked ~ .main-nav { display: flex; }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(11,61,145,.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(252,61,33,.15) 0%, transparent 50%),
+      linear-gradient(160deg, #000 0%, #0a0520 30%, #0b1a3a 60%, #000 100%);
+    z-index: 0;
+  }
+  .hero-planet {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(500px, 45vw);
+    height: min(500px, 45vw);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+      #1e4a9a 0%, #0d2a6e 25%, #071540 50%, #020815 80%, #000 100%);
+    box-shadow:
+      inset -60px -20px 80px rgba(0,0,0,.8),
+      inset 30px 15px 60px rgba(79,195,247,.15),
+      0 0 80px rgba(79,195,247,.08),
+      0 0 200px rgba(11,61,145,.2);
+    animation: float 8s ease-in-out infinite;
+    z-index: 1;
+  }
+  .hero-planet::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 15px rgba(79,195,247,.04), 0 0 0 40px rgba(79,195,247,.02);
+  }
+  .hero-planet::after {
+    content: '';
+    position: absolute;
+    top: 38%; left: 10%;
+    width: 80%; height: 6px;
+    background: rgba(255,255,255,.04);
+    border-radius: 50%;
+    box-shadow: 0 16px 0 rgba(255,255,255,.03), 0 32px 0 rgba(255,255,255,.02);
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(calc(-50% - 12px)) translateX(6px); }
+  }
+  .hero-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .hero-stars span {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0% { opacity: .2; } 100% { opacity: 1; } }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--nasa-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-size: clamp(36px, 6vw, 86px);
+    font-weight: 900;
+    line-height: 1.0;
+    max-width: 620px;
+    letter-spacing: -.01em;
+    color: #fff;
+    text-shadow: 0 2px 40px rgba(0,0,0,.8);
+  }
+  .hero-title em { color: var(--nasa-accent); font-style: normal; }
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 20px 0 36px;
+    line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--nasa-red);
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #e02c10; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,.4);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--nasa-accent); background: rgba(79,195,247,.08); }
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: .5;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(#fff, transparent);
+    animation: scrollDrop 1.6s ease-in-out infinite;
+  }
+  @keyframes scrollDrop { 0%,100% { opacity: 0; transform: scaleY(0); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+
+  /* ===================== BREAKING TICKER ===================== */
+  .breaking {
+    background: var(--nasa-red);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+    z-index: 10;
+    position: relative;
+  }
+  .breaking-label {
+    background: #fff;
+    color: var(--nasa-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    flex-shrink: 0;
+  }
+  .ticker-wrap { overflow: hidden; flex: 1; }
+  .ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker:hover { animation-play-state: paused; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .ticker span { font-size: 13px; font-weight: 600; color: #fff; }
+  .ticker span::before { content: '● '; opacity: .7; }
+
+  /* ===================== COMMON SECTION ===================== */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1400px; margin: 0 auto; padding: 80px 24px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--nasa-red);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(26px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .section-desc { color: var(--text-muted); max-width: 620px; font-size: 15px; margin-bottom: 48px; }
+  .divider { width: 60px; height: 3px; background: var(--nasa-red); margin: 14px 0 24px; }
+
+  /* ===================== FEATURED NEWS ===================== */
+  .featured-news { background: var(--nasa-gray); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .news-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .news-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,.4); }
+  .news-card.featured { grid-column: 1 / 3; flex-direction: row; }
+  .news-img { aspect-ratio: 16/9; overflow: hidden; flex-shrink: 0; }
+  .news-card.featured .news-img { width: 55%; aspect-ratio: auto; }
+  .news-img-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0b3d91 0%, #071540 50%, #1a0030 100%);
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s;
+  }
+  .news-card:hover .news-img-inner { transform: scale(1.04); }
+  .img-planet { position: absolute; border-radius: 50%; }
+  .img-p1 { width: 60%; height: 60%; top: 20%; left: 20%;
+    background: radial-gradient(circle at 35% 35%, #4a6fa5 0%, #1a3066 40%, #040e2a 100%);
+    box-shadow: inset -20px -10px 40px rgba(0,0,0,.6); }
+  .img-p2 { width: 40%; height: 40%; top: 30%; left: 30%;
+    background: radial-gradient(circle at 40% 30%, #c04000 0%, #6b2200 50%, #1a0800 100%);
+    box-shadow: inset -12px -6px 24px rgba(0,0,0,.7); }
+  .img-p3 { width: 50%; height: 50%; top: 25%; left: 25%;
+    background: radial-gradient(circle at 45% 25%, #7b9fd4 0%, #2c4a7c 45%, #060f24 100%);
+    box-shadow: inset -15px -8px 30px rgba(0,0,0,.6); }
+  .img-nebula { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(120,0,200,.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(0,150,255,.2) 0%, transparent 50%); }
+  .img-galaxy { position: absolute; top: 10%; left: 10%; width: 80%; height: 80%;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(255,200,100,.06) 15%, transparent 30%,
+      rgba(100,180,255,.08) 50%, transparent 65%, rgba(255,200,100,.06) 80%, transparent 100%);
+    border-radius: 50%; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .img-aurora { position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,255,120,.08) 50%, rgba(0,200,255,.06) 70%, transparent 100%); }
+  .img-stars-mini { position: absolute; inset: 0;
+    background: radial-gradient(1px 1px at 20% 20%, rgba(255,255,255,.8) 0%, transparent 100%),
+                radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,.9) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 80%, rgba(255,255,255,.5) 0%, transparent 100%); }
+  .news-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .news-cat { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--nasa-accent); margin-bottom: 10px; }
+  .news-title-text { font-size: 17px; font-weight: 700; line-height: 1.35; color: #fff; margin-bottom: 10px; transition: color .2s; }
+  .news-card:hover .news-title-text { color: var(--nasa-accent); }
+  .news-card.featured .news-title-text { font-size: 22px; }
+  .news-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1; }
+  .news-meta { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-size: 11px; color: var(--text-muted); }
+  .news-meta .date { color: var(--nasa-accent); font-weight: 600; }
+  .read-more { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--nasa-red); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .news-card:hover .read-more { border-color: var(--nasa-red); }
+
+  /* ===================== MISSIONS ===================== */
+  .missions-section { background: var(--nasa-dark); }
+  .missions-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 40px; flex-wrap: wrap; }
+  .tab-btn { background: none; border: none; padding: 12px 28px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .2s, border-color .2s; }
+  .tab-btn.active, .tab-btn:hover { color: var(--nasa-accent); border-bottom-color: var(--nasa-accent); }
+  .missions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .mission-card { background: var(--card-bg); border: 1px solid var(--border); padding: 28px; position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .mission-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  .mission-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--nasa-blue); }
+  .mission-card.active-mission::before { background: var(--nasa-accent); }
+  .mission-card.upcoming::before { background: var(--nasa-gold); }
+  .mission-status { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 3px 10px; margin-bottom: 14px; background: rgba(79,195,247,.12); color: var(--nasa-accent); border: 1px solid rgba(79,195,247,.3); }
+  .mission-card.upcoming .mission-status { background: rgba(255,213,79,.1); color: var(--nasa-gold); border-color: rgba(255,213,79,.3); }
+  .mission-name { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+  .mission-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; }
+  .mission-data { display: flex; gap: 20px; flex-wrap: wrap; }
+  .mission-stat .val { font-size: 20px; font-weight: 900; color: var(--nasa-accent); }
+  .mission-stat .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; }
+
+  /* ===================== APOD ===================== */
+  .apod-section { background: var(--nasa-gray); }
+  .apod-inner { max-width: 1400px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .apod-visual { position: relative; aspect-ratio: 4/3; background: #000; overflow: hidden; border: 1px solid var(--border); }
+  .apod-img-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, rgba(120,60,200,.4) 0%, transparent 50%), radial-gradient(ellipse at 20% 70%, rgba(20,80,200,.3) 0%, transparent 40%), linear-gradient(135deg, #050015 0%, #0a0030 50%, #000510 100%); }
+  .apod-galaxy-arm { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90%; height: 90%; background: conic-gradient(from 10deg, transparent 0%, rgba(200,160,255,.08) 10%, transparent 20%, rgba(100,180,255,.06) 35%, transparent 45%, rgba(200,160,255,.07) 60%, transparent 70%, rgba(100,200,255,.05) 85%, transparent 100%); border-radius: 50%; animation: spin 60s linear infinite; }
+  .apod-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(255,220,150,.9) 0%, rgba(255,150,50,.5) 40%, transparent 70%); box-shadow: 0 0 60px rgba(255,200,100,.4), 0 0 120px rgba(255,150,50,.2); }
+  .apod-stars-field { position: absolute; inset: 0; }
+  .apod-star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 2s infinite alternate; }
+  .apod-badge { position: absolute; bottom: 18px; right: 18px; background: rgba(0,0,0,.7); border: 1px solid var(--border); padding: 8px 14px; font-size: 10px; color: var(--nasa-accent); letter-spacing: .1em; text-transform: uppercase; }
+  .apod-title { font-size: clamp(24px, 3.5vw, 42px); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 18px; }
+  .apod-body { color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+  .apod-meta { display: flex; gap: 32px; margin-bottom: 32px; }
+  .apod-meta-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); }
+  .apod-meta-item .value { font-size: 14px; font-weight: 700; color: var(--nasa-accent); }
+
+  /* ===================== STATS BANNER ===================== */
+  .stats-banner { background: var(--nasa-blue); padding: 48px 24px; position: relative; z-index: 1; overflow: hidden; }
+  .stats-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.04), transparent); }
+  .stats-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; text-align: center; }
+  .stat-item { padding: 20px; border-right: 1px solid rgba(255,255,255,.15); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: clamp(36px, 5vw, 64px); font-weight: 900; color: #fff; line-height: 1; letter-spacing: -.02em; }
+  .stat-num span { color: var(--nasa-red); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,.6); letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; }
+
+  /* ===================== EXPLORE TOPICS ===================== */
+  .topics-section { background: var(--nasa-dark); }
+  .topics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .topic-card { background: var(--card-bg); border: 1px solid var(--border); overflow: hidden; transition: transform .25s; position: relative; }
+  .topic-card:hover { transform: scale(1.02); }
+  .topic-visual { height: 180px; position: relative; overflow: hidden; }
+  .tv-solar { background: radial-gradient(circle at 40% 50%, #ffd700 0%, #ff8c00 30%, #c04000 60%, #200800 100%); }
+  .tv-moon  { background: radial-gradient(circle at 45% 40%, #c8c8c8 0%, #888 35%, #444 65%, #111 100%); }
+  .tv-mars  { background: radial-gradient(circle at 40% 35%, #d4572a 0%, #9b3012 40%, #4a1006 75%, #0e0200 100%); }
+  .tv-black-hole { background: radial-gradient(circle at 50% 50%, #fff 0%, #ffd700 5%, transparent 20%), conic-gradient(from 0deg at 50% 50%, rgba(120,60,0,.4) 0%, transparent 20%, rgba(80,40,0,.3) 40%, transparent 60%, rgba(120,60,0,.4) 80%, transparent 100%), #000; }
+  .tv-hubble { background: linear-gradient(135deg, #000510 0%, #0a1530 40%, #050015 100%); }
+  .tv-iss { background: linear-gradient(180deg, #000 0%, #051030 40%, #102050 100%); }
+  .tv-tag { position: absolute; bottom: 12px; left: 12px; background: rgba(0,0,0,.7); border: 1px solid var(--border); padding: 4px 10px; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nasa-accent); }
+  .topic-body { padding: 20px; }
+  .topic-name { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .topic-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ===================== MULTIMEDIA ===================== */
+  .multimedia { background: var(--nasa-gray); }
+  .video-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+  .video-feature { background: var(--card-bg); border: 1px solid var(--border); overflow: hidden; }
+  .video-thumb { position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #000510 0%, #071040 50%, #0a0020 100%); overflow: hidden; cursor: pointer; }
+  .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(252,61,33,.85); display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
+  .video-thumb:hover .play-btn { transform: translate(-50%,-50%) scale(1.1); background: var(--nasa-red); }
+  .play-btn::after { content: ''; width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 22px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+  .video-duration { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,.8); color: #fff; font-size: 11px; padding: 2px 8px; font-weight: 700; }
+  .video-info { padding: 20px; }
+  .video-title { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .video-meta { font-size: 12px; color: var(--text-muted); }
+  .video-list { display: flex; flex-direction: column; gap: 12px; }
+  .video-item { background: var(--card-bg); border: 1px solid var(--border); display: flex; gap: 14px; padding: 14px; transition: background .2s; cursor: pointer; }
+  .video-item:hover { background: rgba(79,195,247,.06); }
+  .video-item-thumb { width: 100px; height: 62px; flex-shrink: 0; background: linear-gradient(135deg, #0b1a3a, #0a0020); position: relative; overflow: hidden; }
+  .mini-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .mini-play::after { content: ''; width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent rgba(255,255,255,.8); }
+  .video-item-info { flex: 1; }
+  .video-item-title { font-size: 13px; font-weight: 600; color: #fff; line-height: 1.4; margin-bottom: 5px; }
+  .video-item-meta { font-size: 11px; color: var(--text-muted); }
+
+  /* ===================== CTA / NEWSLETTER ===================== */
+  .cta-section { background: var(--nasa-blue); position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,.04); }
+  .cta-inner { max-width: 800px; margin: 0 auto; padding: 80px 24px; text-align: center; }
+  .cta-title { font-size: clamp(28px, 4vw, 48px); font-weight: 900; color: #fff; margin-bottom: 16px; }
+  .cta-desc { color: rgba(255,255,255,.7); font-size: 16px; margin-bottom: 36px; }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto 20px; border: 1px solid rgba(255,255,255,.3); }
+  .newsletter-form input { flex: 1; background: rgba(255,255,255,.1); border: none; padding: 14px 18px; color: #fff; font-size: 14px; outline: none; }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,.5); }
+  .newsletter-form button { background: var(--nasa-red); color: #fff; border: none; padding: 14px 24px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+  .newsletter-form button:hover { background: #e02c10; }
+  .cta-note { font-size: 12px; color: rgba(255,255,255,.5); }
+
+  /* ===================== GALLERY ===================== */
+  .gallery-section { background: var(--nasa-dark); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 200px 200px; gap: 8px; }
+  .gal-item { position: relative; overflow: hidden; cursor: pointer; }
+  .gal-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+  .gal-item:nth-child(4) { grid-column: 4; grid-row: 1 / 3; }
+  .gal-bg { width: 100%; height: 100%; transition: transform .4s; }
+  .gal-item:hover .gal-bg { transform: scale(1.08); }
+  .gal-bg1 { background: radial-gradient(ellipse at 40% 40%, rgba(80,140,255,.4) 0%, rgba(20,50,150,.3) 40%, #000 100%), #000820; }
+  .gal-bg2 { background: radial-gradient(circle at 50% 50%, #ff8c00 0%, #c04000 35%, #400000 65%, #0a0000 100%); }
+  .gal-bg3 { background: radial-gradient(ellipse at 50% 30%, rgba(200,100,255,.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 70%, rgba(50,200,255,.2) 0%, transparent 50%), #050010; }
+  .gal-bg4 { background: linear-gradient(180deg, #000 0%, #0a1020 30%, #102040 60%, #000 100%); }
+  .gal-bg5 { background: radial-gradient(circle at 35% 35%, #b0c4de 0%, #708090 40%, #2f4f4f 75%, #0a1010 100%); }
+  .gal-bg6 { background: linear-gradient(135deg, #0a0520 0%, #1a0a40 50%, #050020 100%); }
+  .gal-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.8) 100%); display: flex; align-items: flex-end; padding: 14px; opacity: 0; transition: opacity .3s; }
+  .gal-item:hover .gal-overlay { opacity: 1; }
+  .gal-caption { font-size: 12px; font-weight: 600; color: #fff; }
+
+  /* ===================== SOLAR SYSTEM ===================== */
+  .solar-section { background: var(--nasa-gray); overflow: hidden; }
+  .solar-inner { max-width: 1400px; margin: 0 auto; padding: 80px 24px; }
+  .planets-row { display: flex; align-items: center; justify-content: space-around; gap: 20px; padding: 40px 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--nasa-blue) transparent; }
+  .planet-item { display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: pointer; flex-shrink: 0; }
+  .planet-sphere { border-radius: 50%; transition: transform .25s, box-shadow .25s; }
+  .planet-item:hover .planet-sphere { transform: scale(1.1); }
+  .ps-mercury { width: 50px; height: 50px; background: radial-gradient(circle at 35% 30%, #b5b5b5 0%, #888 40%, #444 80%, #1a1a1a 100%); box-shadow: inset -8px -4px 20px rgba(0,0,0,.6); }
+  .ps-venus   { width: 70px; height: 70px; background: radial-gradient(circle at 38% 32%, #e8c87a 0%, #c49a3a 40%, #8a6010 80%, #2a1800 100%); box-shadow: inset -12px -6px 30px rgba(0,0,0,.5); }
+  .ps-earth   { width: 78px; height: 78px; background: radial-gradient(circle at 40% 30%, #4a90e2 0%, #1a5080 30%, #0d3a24 55%, #0a6040 75%, #063020 100%); box-shadow: inset -14px -6px 32px rgba(0,0,0,.5); }
+  .ps-mars    { width: 62px; height: 62px; background: radial-gradient(circle at 38% 32%, #d4572a 0%, #9b3012 40%, #4a1006 80%, #0e0200 100%); box-shadow: inset -10px -5px 24px rgba(0,0,0,.6); }
+  .ps-jupiter { width: 120px; height: 120px; background: radial-gradient(circle at 40% 30%, #d4a44c 0%, #b8853a 20%, #c8a060 35%, #a06030 55%, #c09050 70%, #804818 90%, #201000 100%); box-shadow: inset -20px -10px 50px rgba(0,0,0,.5); }
+  .ps-saturn  { width: 100px; height: 100px; background: radial-gradient(circle at 38% 30%, #e8c87a 0%, #c49a50 35%, #9a7030 65%, #4a3010 90%, #100800 100%); box-shadow: inset -16px -8px 40px rgba(0,0,0,.5); position: relative; }
+  .ps-saturn::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotateX(75deg); width: 160%; height: 160%; border-radius: 50%; border: 8px solid rgba(200,160,80,.35); pointer-events: none; }
+  .ps-uranus  { width: 80px; height: 80px; background: radial-gradient(circle at 40% 35%, #7de8e8 0%, #40b4b4 40%, #1a7878 75%, #062828 100%); box-shadow: inset -14px -6px 32px rgba(0,0,0,.5); }
+  .ps-neptune { width: 76px; height: 76px; background: radial-gradient(circle at 38% 32%, #4060e8 0%, #2040c0 40%, #102080 75%, #040820 100%); box-shadow: inset -12px -6px 28px rgba(0,0,0,.5); }
+  .planet-name { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+  .planet-item:hover .planet-name { color: var(--nasa-accent); }
+
+  /* ===================== LIVE MISSIONS BAR ===================== */
+  .live-missions { background: var(--nasa-mid); padding: 16px 24px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nasa-accent); box-shadow: 0 0 8px var(--nasa-accent); animation: pulse 1.5s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100% { opacity:1; transform: scale(1); } 50% { opacity:.5; transform: scale(.7); } }
+  .live-label { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nasa-accent); }
+  .live-items { display: flex; gap: 30px; flex-wrap: wrap; }
+  .live-item { font-size: 12px; color: var(--text-muted); }
+  .live-item strong { color: #fff; }
+
+  /* ===================== FOOTER ===================== */
+  footer { background: #000; border-top: 3px solid var(--nasa-blue); position: relative; z-index: 1; }
+  .footer-top { max-width: 1400px; margin: 0 auto; padding: 60px 24px 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .footer-logo-circle { width: 52px; height: 52px; border-radius: 50%; background: var(--nasa-blue); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: #fff; letter-spacing: .1em; }
+  .footer-tagline { font-size: 22px; font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 14px; }
+  .footer-tagline span { color: var(--nasa-red); }
+  .footer-about { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 22px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-icon { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); transition: border-color .2s, color .2s; cursor: pointer; font-weight: 900; }
+  .social-icon:hover { border-color: var(--nasa-accent); color: var(--nasa-accent); }
+  .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nasa-accent); margin-bottom: 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { font-size: 13px; color: var(--text-muted); transition: color .2s, padding-left .15s; display: block; }
+  .footer-col ul li a:hover { color: var(--nasa-accent); padding-left: 6px; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding: 20px 24px; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 12px; color: var(--text-muted); }
+  .footer-legal { display: flex; gap: 18px; }
+  .footer-legal a { font-size: 12px; color: var(--text-muted); transition: color .2s; }
+  .footer-legal a:hover { color: var(--nasa-accent); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .main-nav { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,20,.97); z-index: 998; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 80px 24px 40px; overflow-y: auto; }
+    .main-nav > ul { flex-direction: column; width: 100%; gap: 0; }
+    .main-nav > ul > li > a { height: auto; line-height: 1.4; padding: 14px 0; font-size: 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .dropdown { display: block !important; position: static; border-top: none; box-shadow: none; background: rgba(255,255,255,.05); margin-top: 4px; margin-left: 16px; }
+    .hamburger { display: flex; }
+    #menu-toggle:checked ~ .main-nav { display: flex; }
+    .header-search { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .news-card.featured { grid-column: 1 / -1; flex-direction: column; }
+    .news-card.featured .news-img { width: 100%; aspect-ratio: 16/9; height: 240px; }
+    .apod-inner { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .topics-grid { grid-template-columns: repeat(2,1fr); }
+    .video-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+    .gal-item:nth-child(1), .gal-item:nth-child(4) { grid-column: auto; grid-row: auto; }
+  }
+  @media (max-width: 600px) {
+    .utility-bar { display: none; }
+    .header-inner { height: 60px; }
+    .hero { min-height: 100svh; }
+    .hero-planet { width: 200px; height: 200px; opacity: .4; top: 20%; right: -5%; }
+    .section-inner { padding: 48px 16px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .news-card.featured { flex-direction: column; }
+    .news-card.featured .news-img { width: 100%; height: 180px; }
+    .missions-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .topics-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-item:nth-child(1), .gal-item:nth-child(4) { grid-column: auto; grid-row: auto; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .newsletter-form { flex-direction: column; border: none; gap: 10px; }
+    .newsletter-form input, .newsletter-form button { width: 100%; border: 1px solid rgba(255,255,255,.3); }
+    .missions-tabs { gap: 4px; }
+    .tab-btn { padding: 8px 14px; font-size: 11px; }
+    .planets-row { justify-content: flex-start; }
+    .apod-meta { flex-wrap: wrap; gap: 16px; }
+  }
+  /* ===== NASA PREMIUM IMAGE PACK ===== */
+
+/* HERO IMAGE */
+.hero-bg{
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.70)),
+url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564");
+background-size:cover !important;
+background-position:center !important;
+background-repeat:no-repeat !important;
+}
+
+/* REMOVE FAKE PLANETS IN NEWS */
+.img-planet,
+.img-nebula,
+.img-galaxy,
+.img-aurora{
+opacity:0;
+}
+
+/* TOP STORIES */
+.news-card:nth-child(1) .news-img-inner{
+background:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa") center/cover;
+}
+
+.news-card:nth-child(2) .news-img-inner{
+background:url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa") center/cover;
+}
+
+.news-card:nth-child(3) .news-img-inner{
+background:url("https://images.unsplash.com/photo-1614728263952-84ea256f9679") center/cover;
+}
+
+.news-card:nth-child(4) .news-img-inner{
+background:url("https://images.unsplash.com/photo-1419242902214-272b3f66ee7a") center/cover;
+}
+
+.news-card:nth-child(5) .news-img-inner{
+background:url("https://images.unsplash.com/photo-1465101046530-73398c7f28ca") center/cover;
+}
+
+/* APOD IMAGE */
+.apod-visual{
+background:url("https://images.unsplash.com/photo-1462331321792-cc44368b8894") center/cover !important;
+}
+
+.apod-img-bg,
+.apod-galaxy-arm,
+.apod-center{
+display:none !important;
+}
+
+/* TOPICS */
+.tv-solar{
+background:url("https://images.unsplash.com/photo-1614732414444-096e5f1122d5") center/cover;
+}
+.tv-moon{
+background:url("https://images.unsplash.com/photo-1446776709462-d6b525c57bd3") center/cover;
+}
+.tv-mars{
+background:url("https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6") center/cover;
+}
+.tv-black-hole{
+background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564") center/cover;
+}
+.tv-hubble{
+background:url("https://images.unsplash.com/photo-1454789548928-9efd52dc4031") center/cover;
+}
+.tv-iss{
+background:url("https://images.unsplash.com/photo-1446776653964-20c1d3a81b06") center/cover;
+}
+
+/* GALLERY */
+.gal-bg1{background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564") center/cover;}
+.gal-bg2{background:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa") center/cover;}
+.gal-bg3{background:url("https://images.unsplash.com/photo-1419242902214-272b3f66ee7a") center/cover;}
+.gal-bg4{background:url("https://images.unsplash.com/photo-1446776653964-20c1d3a81b06") center/cover;}
+.gal-bg5{background:url("https://images.unsplash.com/photo-1446776709462-d6b525c57bd3") center/cover;}
+.gal-bg6{background:url("https://images.unsplash.com/photo-1465101046530-73398c7f28ca") center/cover;}
+
+/* BETTER HOVER */
+.news-img-inner,
+.gal-bg,
+.topic-visual,
+.video-thumb,
+.video-item-thumb{
+transition:transform .7s ease;
+}
+
+.news-card:hover .news-img-inner,
+.gal-item:hover .gal-bg,
+.topic-card:hover .topic-visual,
+.video-feature:hover .video-thumb,
+.video-item:hover .video-item-thumb{
+transform:scale(1.08);
+}
+
+/* GLASS EFFECT */
+.news-card,
+.mission-card,
+.topic-card{
+backdrop-filter:blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+
+/* HERO TEXT GLOW */
+.hero-title{
+text-shadow:0 0 20px rgba(79,195,247,.4),
+0 0 60px rgba(79,195,247,.2);
+}
+
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <div class="utility-left"><span>National Aeronautics and Space Administration</span></div>
+  <div>
+    <a href="#">En Español</a>
+    <a href="#">For Students</a>
+    <a href="#">For Educators</a>
+    <a href="#">For Media</a>
+    <a href="#">NASA+</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-circle"></div>
+      <div class="logo-text">NASA<span>National Aeronautics &amp; Space Administration</span></div>
+    </div>
+    <input type="checkbox" id="menu-toggle">
+    <label class="hamburger" for="menu-toggle">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">News <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">Latest News</a><a href="#">Press Releases</a>
+            <a href="#">Media Resources</a><a href="#">NASA Blogs</a><a href="#">Social Media</a>
+          </div>
+        </li>
+        <li><a href="#">Missions <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">Active Missions</a><a href="#">Past Missions</a>
+            <a href="#">Future Missions</a><a href="#">International</a>
+          </div>
+        </li>
+        <li><a href="#">Humans in Space <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">International Space Station</a><a href="#">Artemis Moon Program</a>
+            <a href="#">Commercial Crew</a><a href="#">Astronaut Bios</a>
+          </div>
+        </li>
+        <li><a href="#">Solar System <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">The Sun</a><a href="#">Planets</a>
+            <a href="#">Moons</a><a href="#">Asteroids &amp; Comets</a><a href="#">Kuiper Belt</a>
+          </div>
+        </li>
+        <li><a href="#">Universe <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">Galaxies</a><a href="#">Black Holes</a>
+            <a href="#">Stars</a><a href="#">Exoplanets</a><a href="#">Dark Matter</a>
+          </div>
+        </li>
+        <li><a href="#">Technology <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#">Aeronautics</a><a href="#">Space Technology</a>
+            <a href="#">Spinoffs</a><a href="#">Patents &amp; Licensing</a>
+          </div>
+        </li>
+        <li><a href="#">Multimedia</a></li>
+        <li><a href="#">About NASA</a></li>
+      </ul>
+    </nav>
+    <div class="header-search">
+      <div class="search-box">
+        <input type="text" placeholder="Search NASA…">
+        <button>🔍</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LIVE MISSIONS BAR -->
+<div class="live-missions">
+  <div class="live-dot"></div>
+  <span class="live-label">Live Now</span>
+  <div class="live-items">
+    <span class="live-item"><strong>ISS</strong> — Orbit 408 km above Earth</span>
+    <span class="live-item"><strong>Perseverance Rover</strong> — Sol 1,543 on Mars</span>
+    <span class="live-item"><strong>Voyager 1</strong> — 24.3 billion km from Sun</span>
+    <span class="live-item"><strong>JWST</strong> — L2 Lagrange Point operational</span>
+  </div>
+</div>
+
+<!-- BREAKING NEWS TICKER -->
+<div class="breaking">
+  <span class="breaking-label">Breaking</span>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>NASA's Artemis IV crew announced for 2027 lunar surface mission</span>
+      <span>James Webb Space Telescope captures earliest galaxies ever observed</span>
+      <span>Perseverance rover discovers ancient microbial biosignatures on Mars</span>
+      <span>New exoplanet in habitable zone found 12 light-years from Earth</span>
+      <span>Artemis base camp location finalized at Lunar South Pole</span>
+      <span>NASA selects SpaceX for Mars sample return mission launch</span>
+      <span>NASA's Artemis IV crew announced for 2027 lunar surface mission</span>
+      <span>James Webb Space Telescope captures earliest galaxies ever observed</span>
+      <span>Perseverance rover discovers ancient microbial biosignatures on Mars</span>
+      <span>New exoplanet in habitable zone found 12 light-years from Earth</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-planet"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Featured Mission — Artemis Program</div>
+    <h1 class="hero-title">Back to the <em>Moon.</em><br>On to <em>Mars.</em></h1>
+    <p class="hero-sub">NASA leads humanity's next era of exploration — returning astronauts to the lunar surface, establishing a sustainable presence, and charting the course to the Red Planet.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Explore Artemis</a>
+      <a href="#" class="btn-secondary">Watch Live Coverage</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- FEATURED NEWS -->
+<section class="featured-news">
+  <div class="section-inner">
+    <div class="section-label">Latest from NASA</div>
+    <h2 class="section-title">Top Stories</h2>
+    <div class="divider"></div>
+    <div class="news-grid">
+      <article class="news-card featured">
+        <div class="news-img">
+          <div class="news-img-inner">
+            <div class="img-nebula"></div><div class="img-galaxy"></div>
+            <div class="img-stars-mini"></div><div class="img-planet img-p1"></div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Deep Space · James Webb</div>
+          <h3 class="news-title-text">Webb Telescope Peers Into the Dawn of the Universe, Unveiling Galaxies Never Seen Before</h3>
+          <p class="news-excerpt">In an unprecedented observation, NASA's James Webb Space Telescope has imaged a galaxy cluster at a redshift of z=14, pushing back the cosmic frontier to just 270 million years after the Big Bang.</p>
+          <div class="news-meta"><span class="date">June 18, 2026</span><span>3 min read</span><span>JPL Science Team</span></div>
+          <a href="#" class="read-more">Read Full Story →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img" style="height:180px">
+          <div class="news-img-inner">
+            <div class="img-stars-mini"></div>
+            <div class="img-planet img-p2" style="width:55%;height:55%;top:22%;left:22%"></div>
+            <div class="img-aurora"></div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Mars · Perseverance</div>
+          <h3 class="news-title-text">Ancient Lake Bed Sample May Hold Key Evidence of Martian Life</h3>
+          <p class="news-excerpt">Perseverance collects its most complex sample yet from Jezero Crater's deepest geological layers, where biosignature-rich sediments suggest a habitable ancient environment.</p>
+          <div class="news-meta"><span class="date">June 16, 2026</span><span>4 min read</span></div>
+          <a href="#" class="read-more">Read Full Story →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img" style="height:180px">
+          <div class="news-img-inner">
+            <div class="img-nebula"></div>
+            <div class="img-planet img-p3" style="width:45%;height:45%;top:27%;left:27%"></div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Moon · Artemis</div>
+          <h3 class="news-title-text">Artemis IV Astronaut Crew Selected: Four Pioneers for Lunar Gateway</h3>
+          <p class="news-excerpt">NASA announces the international crew that will dock with the Lunar Gateway station in 2027 before descending to the Moon's south polar region for a 30-day surface mission.</p>
+          <div class="news-meta"><span class="date">June 14, 2026</span><span>2 min read</span></div>
+          <a href="#" class="read-more">Read Full Story →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img" style="height:160px">
+          <div class="news-img-inner"><div class="img-stars-mini"></div><div class="img-aurora"></div></div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Technology · AI</div>
+          <h3 class="news-title-text">NASA Tests Autonomous Navigation AI on Lunar Terrain Simulators</h3>
+          <p class="news-excerpt">A new machine-learning navigation system helps rovers safely traverse previously uncharted terrain without Earth-based commands.</p>
+          <div class="news-meta"><span class="date">June 12, 2026</span></div>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img" style="height:160px">
+          <div class="news-img-inner"><div class="img-galaxy"></div><div class="img-nebula"></div></div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Universe · Exoplanets</div>
+          <h3 class="news-title-text">Kepler-442c: A New Earth-Like World Found in the Habitable Zone</h3>
+          <p class="news-excerpt">TESS data confirms a rocky exoplanet just 1.08 Earth radii orbiting a G-type star 12 light-years away, the nearest Earth-like candidate ever found.</p>
+          <div class="news-meta"><span class="date">June 10, 2026</span></div>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-num">73<span>+</span></div><div class="stat-label">Active Missions</div></div>
+    <div class="stat-item"><div class="stat-num">5<span>,500+</span></div><div class="stat-label">Confirmed Exoplanets</div></div>
+    <div class="stat-item"><div class="stat-num">25<span>B km</span></div><div class="stat-label">Voyager 1 Distance</div></div>
+    <div class="stat-item"><div class="stat-num">600<span>+</span></div><div class="stat-label">Humans to Space</div></div>
+  </div>
+</div>
+
+<!-- MISSIONS -->
+<section class="missions-section">
+  <div class="section-inner">
+    <div class="section-label">Explore the Frontier</div>
+    <h2 class="section-title">Current &amp; Upcoming Missions</h2>
+    <div class="divider"></div>
+    <div class="missions-tabs">
+      <button class="tab-btn active">All Missions</button>
+      <button class="tab-btn">Planetary Science</button>
+      <button class="tab-btn">Astrophysics</button>
+      <button class="tab-btn">Heliophysics</button>
+      <button class="tab-btn">Human Exploration</button>
+      <button class="tab-btn">Earth Science</button>
+    </div>
+    <div class="missions-grid">
+      <div class="mission-card active-mission">
+        <div class="mission-status">Active</div>
+        <div class="mission-name">Artemis Program</div>
+        <p class="mission-desc">Returning humans to the Moon and establishing a long-term lunar presence as a proving ground for Mars missions.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">2025</div><div class="lbl">Launched</div></div>
+          <div class="mission-stat"><div class="val">Moon</div><div class="lbl">Destination</div></div>
+        </div>
+      </div>
+      <div class="mission-card active-mission">
+        <div class="mission-status">Active</div>
+        <div class="mission-name">JWST</div>
+        <p class="mission-desc">The James Webb Space Telescope observes the universe in infrared, revealing the earliest structures formed after the Big Bang.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">2021</div><div class="lbl">Launched</div></div>
+          <div class="mission-stat"><div class="val">L2</div><div class="lbl">Location</div></div>
+        </div>
+      </div>
+      <div class="mission-card active-mission">
+        <div class="mission-status">Active</div>
+        <div class="mission-name">Perseverance</div>
+        <p class="mission-desc">Mars 2020 rover searches for signs of ancient microbial life and caches rock samples for future return to Earth.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">2020</div><div class="lbl">Launched</div></div>
+          <div class="mission-stat"><div class="val">Mars</div><div class="lbl">Location</div></div>
+        </div>
+      </div>
+      <div class="mission-card active-mission">
+        <div class="mission-status">Active</div>
+        <div class="mission-name">Voyager 1</div>
+        <p class="mission-desc">Humanity's farthest spacecraft, now in interstellar space, continues transmitting data from beyond our solar system.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">1977</div><div class="lbl">Launched</div></div>
+          <div class="mission-stat"><div class="val">24.3B km</div><div class="lbl">Distance</div></div>
+        </div>
+      </div>
+      <div class="mission-card upcoming">
+        <div class="mission-status">Upcoming</div>
+        <div class="mission-name">Europa Clipper</div>
+        <p class="mission-desc">Will perform 49 close flybys of Jupiter's moon Europa to assess its habitability and the subsurface ocean beneath its icy shell.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">2030</div><div class="lbl">Arrival</div></div>
+          <div class="mission-stat"><div class="val">Europa</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+      <div class="mission-card upcoming">
+        <div class="mission-status">Upcoming</div>
+        <div class="mission-name">Mars Sample Return</div>
+        <p class="mission-desc">Joint NASA-ESA mission to retrieve Perseverance's cached samples and return them to Earth for laboratory analysis.</p>
+        <div class="mission-data">
+          <div class="mission-stat"><div class="val">2033</div><div class="lbl">Return</div></div>
+          <div class="mission-stat"><div class="val">Mars</div><div class="lbl">Target</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APOD -->
+<section class="apod-section">
+  <div class="apod-inner">
+    <div class="apod-visual">
+      <div class="apod-img-bg"></div>
+      <div class="apod-galaxy-arm"></div>
+      <div class="apod-stars-field" id="apodStars"></div>
+      <div class="apod-center"></div>
+      <div class="apod-badge">NASA APOD — June 19, 2026</div>
+    </div>
+    <div class="apod-text">
+      <div class="section-label">Astronomy Picture of the Day</div>
+      <h2 class="apod-title">The Milky Way's Galactic Core in Infrared</h2>
+      <div class="divider"></div>
+      <p class="apod-body">Each day NASA features a different image or photograph of our fascinating universe, along with a brief explanation written by a professional astronomer. Today's image reveals the turbulent, star-forming regions near Sagittarius A*, captured by the James Webb Space Telescope's NIRCam instrument.</p>
+      <div class="apod-meta">
+        <div class="apod-meta-item"><div class="label">Credit</div><div class="value">NASA / JPL / ESA</div></div>
+        <div class="apod-meta-item"><div class="label">Instrument</div><div class="value">JWST NIRCam</div></div>
+        <div class="apod-meta-item"><div class="label">Distance</div><div class="value">26,000 ly</div></div>
+      </div>
+      <a href="#" class="btn-primary">View Full Image Archive</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE TOPICS -->
+<section class="topics-section">
+  <div class="section-inner">
+    <div class="section-label">Explore Space</div>
+    <h2 class="section-title">Discover Your Universe</h2>
+    <div class="divider"></div>
+    <p class="section-desc">From the fiery surface of our Sun to the icy moons of the outer planets — dive deep into the wonders of space science.</p>
+    <div class="topics-grid">
+      <div class="topic-card"><div class="topic-visual tv-solar"><div class="tv-tag">Heliophysics</div></div><div class="topic-body"><div class="topic-name">The Sun &amp; Solar Wind</div><p class="topic-desc">Our star drives space weather, powers life on Earth, and shapes the entire heliosphere extending to the Oort Cloud.</p></div></div>
+      <div class="topic-card"><div class="topic-visual tv-moon"><div class="tv-tag">Lunar Science</div></div><div class="topic-body"><div class="topic-name">Earth's Moon</div><p class="topic-desc">The Moon records 4.5 billion years of solar system history and hosts water ice at its poles — a stepping stone for deep space.</p></div></div>
+      <div class="topic-card"><div class="topic-visual tv-mars"><div class="tv-tag">Planetary Science</div></div><div class="topic-body"><div class="topic-name">Mars: The Red Planet</div><p class="topic-desc">Mars once had rivers and oceans. Today's robotic explorers are answering whether life ever thrived there.</p></div></div>
+      <div class="topic-card"><div class="topic-visual tv-black-hole"><div class="tv-tag">Astrophysics</div></div><div class="topic-body"><div class="topic-name">Black Holes &amp; Neutron Stars</div><p class="topic-desc">The most extreme objects in the universe — where space-time curves beyond our ability to directly observe.</p></div></div>
+      <div class="topic-card"><div class="topic-visual tv-hubble"><div class="tv-tag">Deep Space</div></div><div class="topic-body"><div class="topic-name">Hubble &amp; Webb Legacy</div><p class="topic-desc">Decades of cosmic photography from our flagship observatories have fundamentally changed our understanding of the cosmos.</p></div></div>
+      <div class="topic-card"><div class="topic-visual tv-iss"><div class="tv-tag">Human Spaceflight</div></div><div class="topic-body"><div class="topic-name">International Space Station</div><p class="topic-desc">Humanity's orbital laboratory has hosted astronauts continuously since 2000, conducting thousands of science experiments.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MULTIMEDIA -->
+<section class="multimedia">
+  <div class="section-inner">
+    <div class="section-label">Multimedia</div>
+    <h2 class="section-title">NASA TV &amp; Videos</h2>
+    <div class="divider"></div>
+    <div class="video-grid">
+      <div class="video-feature">
+        <div class="video-thumb">
+          <div class="img-nebula"></div><div class="img-galaxy" style="animation-duration:50s"></div>
+          <div class="play-btn"></div>
+          <div class="video-duration">48:32</div>
+        </div>
+        <div class="video-info">
+          <div class="news-cat" style="margin-bottom:8px">Live Stream · NASA TV</div>
+          <div class="video-title">Artemis IV Crew Announcement — Full Press Conference</div>
+          <div class="video-meta">June 18, 2026 · NASA Johnson Space Center · 1.2M views</div>
+        </div>
+      </div>
+      <div class="video-list">
+        <div class="video-item">
+          <div class="video-item-thumb"><div class="img-planet img-p2" style="width:60%;height:60%;top:20%;left:20%;position:absolute"></div><div class="mini-play"></div></div>
+          <div class="video-item-info"><div class="video-item-title">Mars Perseverance: Best of Sol 1,543</div><div class="video-item-meta">June 17, 2026 · 8:14 · 440K views</div></div>
+        </div>
+        <div class="video-item">
+          <div class="video-item-thumb"><div class="img-nebula" style="position:absolute;inset:0"></div><div class="mini-play"></div></div>
+          <div class="video-item-info"><div class="video-item-title">Webb Image Release: Stephan's Quintet Revisited</div><div class="video-item-meta">June 15, 2026 · 12:05 · 2.1M views</div></div>
+        </div>
+        <div class="video-item">
+          <div class="video-item-thumb"><div class="img-planet img-p1" style="width:70%;height:70%;top:15%;left:15%;position:absolute"></div><div class="mini-play"></div></div>
+          <div class="video-item-info"><div class="video-item-title">Europa Clipper Launch Prep: Behind the Scenes</div><div class="video-item-meta">June 12, 2026 · 22:47 · 890K views</div></div>
+        </div>
+        <div class="video-item">
+          <div class="video-item-thumb"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, #ffd54f30 0%, transparent 70%)"></div><div class="mini-play"></div></div>
+          <div class="video-item-info"><div class="video-item-title">Solar Storm: Aurora Borealis from ISS Cupola</div><div class="video-item-meta">June 10, 2026 · 5:23 · 3.4M views</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLAR SYSTEM -->
+<section class="solar-section">
+  <div class="solar-inner">
+    <div class="section-label">Our Solar System</div>
+    <h2 class="section-title">Eight Worlds to Explore</h2>
+    <div class="divider"></div>
+    <p class="section-desc">NASA missions have visited every planet in our solar system. Tap any world to learn more.</p>
+    <div class="planets-row">
+      <div class="planet-item"><div class="planet-sphere ps-mercury"></div><div class="planet-name">Mercury</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-venus"></div><div class="planet-name">Venus</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-earth"></div><div class="planet-name">Earth</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-mars"></div><div class="planet-name">Mars</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-jupiter"></div><div class="planet-name">Jupiter</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-saturn"></div><div class="planet-name">Saturn</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-uranus"></div><div class="planet-name">Uranus</div></div>
+      <div class="planet-item"><div class="planet-sphere ps-neptune"></div><div class="planet-name">Neptune</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-inner">
+    <div class="section-label">Image Gallery</div>
+    <h2 class="section-title">Universe in Pictures</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gal-item"><div class="gal-bg gal-bg1" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">Pillars of Creation — JWST 2026</span></div></div>
+      <div class="gal-item"><div class="gal-bg gal-bg2" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">Io Volcanic Eruption — Juno Flyby</span></div></div>
+      <div class="gal-item"><div class="gal-bg gal-bg3" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">Crab Nebula — Chandra X-Ray</span></div></div>
+      <div class="gal-item"><div class="gal-bg gal-bg4" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">ISS Over Pacific Terminator</span></div></div>
+      <div class="gal-item"><div class="gal-bg gal-bg5" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">Lunar Highlands — Artemis III Panorama</span></div></div>
+      <div class="gal-item"><div class="gal-bg gal-bg6" style="height:100%"></div><div class="gal-overlay"><span class="gal-caption">Andromeda Core — Hubble ULVS</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:32px"><a href="#" class="btn-secondary">Browse Full Gallery</a></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label" style="color:rgba(255,255,255,.6)">Stay Connected</div>
+    <h2 class="cta-title">Get NASA News Delivered to You</h2>
+    <p class="cta-desc">Sign up for mission updates, breaking science discoveries, and the Astronomy Picture of the Day — right in your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address…">
+      <button>Subscribe</button>
+    </div>
+    <p class="cta-note">No spam. Unsubscribe anytime. View our <a href="#" style="color:rgba(255,255,255,.7);text-decoration:underline">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-circle">NASA</div>
+        <div><div class="logo-text">National Aeronautics<br>and Space Administration</div></div>
+      </div>
+      <div class="footer-tagline">For the Benefit of <span>All.</span></div>
+      <p class="footer-about">NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the world through discovery. Since 1958, we have been the world's premier space agency — from the Moon to the stars.</p>
+      <div class="footer-social">
+        <div class="social-icon">X</div><div class="social-icon">fb</div>
+        <div class="social-icon">yt</div><div class="social-icon">ig</div><div class="social-icon">in</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Missions</h4>
+      <ul>
+        <li><a href="#">Artemis Moon Program</a></li><li><a href="#">Mars Exploration</a></li>
+        <li><a href="#">James Webb Telescope</a></li><li><a href="#">Europa Clipper</a></li>
+        <li><a href="#">Parker Solar Probe</a></li><li><a href="#">Voyager Program</a></li>
+        <li><a href="#">All Missions A-Z</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Science</h4>
+      <ul>
+        <li><a href="#">Astrophysics</a></li><li><a href="#">Planetary Science</a></li>
+        <li><a href="#">Earth Science</a></li><li><a href="#">Heliophysics</a></li>
+        <li><a href="#">Biological Science</a></li><li><a href="#">Research Publications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>NASA Centers</h4>
+      <ul>
+        <li><a href="#">JPL — Pasadena, CA</a></li><li><a href="#">JSC — Houston, TX</a></li>
+        <li><a href="#">KSC — Florida</a></li><li><a href="#">Goddard — Maryland</a></li>
+        <li><a href="#">Marshall — Alabama</a></li><li><a href="#">Ames — California</a></li>
+        <li><a href="#">All 10 Centers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">NASA+ Streaming</a></li><li><a href="#">Image &amp; Video Library</a></li>
+        <li><a href="#">Open Data Portal</a></li><li><a href="#">NASA APIs</a></li>
+        <li><a href="#">Education Resources</a></li><li><a href="#">Internships</a></li>
+        <li><a href="#">Careers at NASA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 National Aeronautics and Space Administration | USA.gov</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a><a href="#">Accessibility</a><a href="#">FOIA</a>
+      <a href="#">No FEAR Act</a><a href="#">Inspector General</a><a href="#">Budget &amp; Annual Reports</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Twinkling stars in hero
+  (function() {
+    const hero = document.getElementById('heroStars');
+    if (!hero) return;
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('span');
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;opacity:${Math.random()*.8+.2};`;
+      hero.appendChild(s);
+    }
+  })();
+
+  // APOD stars
+  (function() {
+    const field = document.getElementById('apodStars');
+    if (!field) return;
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      const sz = Math.random() * 2 + 0.5;
+      s.className = 'apod-star';
+      s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2.5}s;opacity:${Math.random()*.7+.3};`;
+      field.appendChild(s);
+    }
+  })();
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

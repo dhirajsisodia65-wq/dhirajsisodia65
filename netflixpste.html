@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Netflix India – Watch Shows Online</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #fff;
+  }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 4px;
+    opacity: 0.45;
+    transform: skewY(-3deg) scale(1.15);
+    transform-origin: center;
+  }
+
+  .hero-bg .tile {
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* colour-coded tiles to mimic poster mosaic */
+  .tile:nth-child(1)  { background-color: #1a3a4a; }
+  .tile:nth-child(2)  { background-color: #2d1a1a; }
+  .tile:nth-child(3)  { background-color: #1a2a1a; }
+  .tile:nth-child(4)  { background-color: #3a1a1a; }
+  .tile:nth-child(5)  { background-color: #1a1a3a; }
+  .tile:nth-child(6)  { background-color: #2a1a2a; }
+  .tile:nth-child(7)  { background-color: #3a2a1a; }
+  .tile:nth-child(8)  { background-color: #1a3a3a; }
+  .tile:nth-child(9)  { background-color: #2a1a3a; }
+  .tile:nth-child(10) { background-color: #1a2a3a; }
+  .tile:nth-child(11) { background-color: #3a1a2a; }
+  .tile:nth-child(12) { background-color: #2a3a1a; }
+  .tile:nth-child(13) { background-color: #1a1a2a; }
+  .tile:nth-child(14) { background-color: #3a2a2a; }
+  .tile:nth-child(15) { background-color: #1a3a1a; }
+  .tile:nth-child(16) { background-color: #2a2a3a; }
+  .tile:nth-child(17) { background-color: #3a1a3a; }
+  .tile:nth-child(18) { background-color: #2a3a3a; }
+  .tile:nth-child(19) { background-color: #1a2a2a; }
+  .tile:nth-child(20) { background-color: #3a3a1a; }
+  .tile:nth-child(21) { background-color: #2a1a1a; }
+  .tile:nth-child(22) { background-color: #1a3a2a; }
+  .tile:nth-child(23) { background-color: #3a2a3a; }
+  .tile:nth-child(24) { background-color: #2a3a2a; }
+
+  /* gradient fade over the mosaic */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,.55) 0%,
+      rgba(0,0,0,.15) 40%,
+      rgba(0,0,0,.85) 80%,
+      #000 100%
+    );
+  }
+
+  /* ─── NAVBAR ────────────────────────────────────────── */
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 56px;
+  }
+
+  .logo {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #e50914;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    font-style: italic;
+    text-shadow: 0 2px 8px rgba(229,9,20,.4);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .lang-btn:hover { border-color: #fff; }
+  .lang-btn svg { width: 14px; height: 14px; fill: #fff; }
+
+  .signin-btn {
+    padding: 7px 18px;
+    background: #e50914;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .signin-btn:hover { background: #f40612; }
+
+  /* ─── HERO CONTENT ─────────────────────────────────── */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px 80px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    max-width: 680px;
+    margin-bottom: 18px;
+  }
+
+  .hero-content p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .hero-content .sub {
+    font-size: 1rem;
+    margin-bottom: 24px;
+    color: #ddd;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 580px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .email-form input {
+    flex: 1;
+    min-width: 260px;
+    padding: 16px 18px;
+    font-size: 1rem;
+    background: rgba(0,0,0,.7);
+    border: 1px solid #8c8c8c;
+    border-radius: 4px;
+    color: #fff;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .email-form input::placeholder { color: #aaa; }
+  .email-form input:focus { border-color: #fff; }
+
+  .email-form button {
+    padding: 14px 26px;
+    background: #e50914;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .email-form button:hover { background: #f40612; }
+  .email-form button svg { width: 18px; height: 18px; fill: #fff; }
+
+  /* ─── RED DIVIDER ───────────────────────────────────── */
+  .divider {
+    height: 8px;
+    background: #e50914;
+    width: 100%;
+  }
+
+  /* ─── SECTIONS ──────────────────────────────────────── */
+  section {
+    padding: 70px 5%;
+    border-bottom: 8px solid #222;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature.reverse { flex-direction: row-reverse; }
+
+  .feature-text { flex: 1; }
+  .feature-text h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .feature-text p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #eee;
+    line-height: 1.6;
+  }
+
+  .feature-media {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* TV illustration */
+  .tv-mock {
+    width: min(340px, 90vw);
+    background: #000;
+    border: 3px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 40px rgba(229,9,20,.15);
+  }
+  .tv-screen {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a2e, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  .tv-bar {
+    height: 28px;
+    background: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  .tv-bar-title {
+    font-size: 0.7rem;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+  }
+  .tv-bar-prog {
+    flex: 1;
+    height: 3px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tv-bar-prog-inner {
+    width: 65%;
+    height: 100%;
+    background: #e50914;
+    border-radius: 2px;
+  }
+
+  /* Phone illustration */
+  .phone-mock {
+    width: min(160px, 40vw);
+    border: 3px solid #555;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 30px rgba(229,9,20,.12);
+  }
+  .phone-screen {
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: linear-gradient(160deg, #1a1a2e, #0d0d0d, #1a0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  /* Download card (overlaid) */
+  .download-card {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #000;
+    border: 2px solid #555;
+    border-radius: 12px;
+    padding: 10px 18px;
+    width: max-content;
+    box-shadow: 0 4px 24px rgba(0,0,0,.6);
+  }
+  .dl-poster {
+    width: 44px;
+    height: 58px;
+    background: linear-gradient(135deg, #e50914, #831010);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .dl-info { flex: 1; }
+  .dl-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+  .dl-sub { font-size: 0.72rem; color: #0071eb; }
+  .dl-anim {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0,113,235,.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dl-anim svg { width: 20px; height: 20px; fill: #0071eb; animation: bounce 1.2s ease infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+
+  /* Kids */
+  .kids-screen {
+    width: min(340px, 90vw);
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #6a0dad, #1a1a2e);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px;
+    box-shadow: 0 0 40px rgba(106,13,173,.25);
+  }
+  .kids-avatar {
+    width: 72px;
+    height: 90px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    background: rgba(255,255,255,.1);
+    border: 2px solid rgba(255,255,255,.15);
+    transition: transform .2s;
+  }
+  .kids-avatar:hover { transform: scale(1.08); }
+
+  /* ─── TRENDING ──────────────────────────────────────── */
+  .trending-section {
+    padding: 50px 5%;
+    border-bottom: 8px solid #222;
+  }
+  .trending-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-left: 4px;
+  }
+
+  .trending-row {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .trending-row::-webkit-scrollbar { display: none; }
+
+  .trend-card {
+    position: relative;
+    flex-shrink: 0;
+    width: 180px;
+    cursor: pointer;
+    transition: transform .3s;
+  }
+  .trend-card:hover { transform: scale(1.04); z-index: 5; }
+
+  .trend-num {
+    position: absolute;
+    bottom: 0;
+    left: -18px;
+    font-size: 7rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #000;
+    -webkit-text-stroke: 3px #555;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .trend-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-left: 32px;
+  }
+
+  .trend-poster-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    text-align: center;
+    padding: 8px;
+  }
+
+  /* Poster colour schemes */
+  .p1 { background: linear-gradient(160deg,#001f3d,#0a3d62); }
+  .p2 { background: linear-gradient(160deg,#4a1a0a,#c0392b); }
+  .p3 { background: linear-gradient(160deg,#1a2a1a,#2ecc71,#27ae60); }
+  .p4 { background: linear-gradient(160deg,#2c1654,#8e44ad); }
+  .p5 { background: linear-gradient(160deg,#0a3d62,#2980b9); }
+  .p6 { background: linear-gradient(160deg,#3a1a0a,#e67e22); }
+
+  /* ─── FAQ ───────────────────────────────────────────── */
+  .faq-section {
+    padding: 70px 5%;
+    border-bottom: 8px solid #222;
+  }
+  .faq-section h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  .faq-list { max-width: 860px; }
+
+  .faq-item {
+    margin-bottom: 2px;
+  }
+
+  .faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: #303030;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 400;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .faq-q:hover { background: #404040; }
+  .faq-q span { font-size: 1.8rem; line-height: 1; transition: transform .3s; }
+  .faq-q.open span { transform: rotate(45deg); }
+
+  .faq-a {
+    background: #303030;
+    padding: 0 24px;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: #eee;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+  }
+  .faq-a.open {
+    max-height: 400px;
+    padding: 24px;
+    border-top: 1px solid #555;
+  }
+
+  /* ─── CTA FOOTER ────────────────────────────────────── */
+  .cta-footer {
+    padding: 56px 5%;
+    text-align: center;
+    border-bottom: 8px solid #222;
+  }
+  .cta-footer p {
+    font-size: 1rem;
+    color: #eee;
+    margin-bottom: 20px;
+  }
+
+  /* ─── SITE FOOTER ───────────────────────────────────── */
+  footer {
+    padding: 56px 5% 36px;
+    background: #000;
+  }
+
+  footer .contact {
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+    color: #aaa;
+  }
+  footer .contact a {
+    color: #aaa;
+    text-decoration: underline;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px 24px;
+    margin-bottom: 32px;
+  }
+  .footer-grid a {
+    color: #aaa;
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    transition: color .2s;
+  }
+  .footer-grid a:hover { color: #fff; }
+
+  .lang-select-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background: transparent;
+    color: #aaa;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: border-color .2s, color .2s;
+  }
+  .lang-select-btn:hover { border-color: #fff; color: #fff; }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: #777;
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .feature, .feature.reverse { flex-direction: column; gap: 28px; }
+    .trend-card { width: 130px; }
+    .trend-num { font-size: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ──────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <!-- 24 poster tiles -->
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+    <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+  </div>
+
+  <nav>
+    <div class="logo">NETFLIX</div>
+    <div class="nav-right">
+      <button class="lang-btn">
+        <svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1.4 8.7h2a12.6 12.6 0 0 0 .6 2.8 6.8 6.8 0 0 1-2.6-2.8zm0-1.4A6.8 6.8 0 0 1 4 4.5a12.6 12.6 0 0 0-.6 2.8h-2zm6.6 7.2c-.7 0-1.6-1.4-2-3.5h4c-.4 2.1-1.3 3.5-2 3.5zm-2.2-4.9a11.3 11.3 0 0 1 0-3h4.4a11.3 11.3 0 0 1 0 3H5.8zm5.2 5.4-.1.1v-.1a12.6 12.6 0 0 0 .6-2.8h2a6.8 6.8 0 0 1-2.5 2.8zm.7-4.2a12.6 12.6 0 0 0-.6-2.8 6.8 6.8 0 0 1 2.6 2.8h-2zm-.7-4.2a6.8 6.8 0 0 1-2.5-2.8l.1-.1a12.6 12.6 0 0 0 .6 2.9h1.8zm-2.8-3c.7 0 1.6 1.4 2 3.5h-4c.4-2.1 1.3-3.5 2-3.5zM4.9 3.9a6.8 6.8 0 0 1-2.5 2.8h1.9a12.6 12.6 0 0 1 .6-2.8z"/></svg>
+        English ▾
+      </button>
+      <button class="signin-btn">Sign In</button>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <h1>Unlimited movies, shows, and more</h1>
+    <p>Starts at ₹149. Cancel at any time.</p>
+    <p class="sub">Ready to watch? Enter your email to create or restart your membership.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Email address" />
+      <button>
+        Get Started
+        <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── TRENDING ──────────────────────────────────────── -->
+<div class="trending-section">
+  <h2>Trending Now</h2>
+  <div class="trending-row">
+
+    <div class="trend-card">
+      <div class="trend-num">1</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p1">ER</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">2</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p2">MAA<br>BEHEN</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">3</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p3">DHURANDHAR</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">4</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p4">KARA</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">5</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p5">TEACH<br>YOU A<br>LESSON</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">6</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p6">SWAPPED</div>
+      </div>
+    </div>
+
+    <div class="trend-card">
+      <div class="trend-num">7</div>
+      <div class="trend-poster">
+        <div class="trend-poster-inner p1">THE<br>GREAT<br>INDIAN</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── FEATURES ──────────────────────────────────────── -->
+<section>
+  <div class="feature">
+    <div class="feature-text">
+      <h2>Enjoy on your TV</h2>
+      <p>Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+    </div>
+    <div class="feature-media">
+      <div class="tv-mock">
+        <div class="tv-screen">📺</div>
+        <div class="tv-bar">
+          <div class="tv-bar-title">Stranger Things S4</div>
+          <div class="tv-bar-prog"><div class="tv-bar-prog-inner"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="feature reverse">
+    <div class="feature-text">
+      <h2>Download your shows to watch offline</h2>
+      <p>Save your favourites easily and always have something to watch.</p>
+    </div>
+    <div class="feature-media" style="padding-bottom:48px;">
+      <div class="phone-mock">
+        <div class="phone-screen">📱</div>
+      </div>
+      <div class="download-card">
+        <div class="dl-poster">🎬</div>
+        <div class="dl-info">
+          <div class="dl-title">Stranger Things 3</div>
+          <div class="dl-sub">Downloading…</div>
+        </div>
+        <div class="dl-anim">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="feature">
+    <div class="feature-text">
+      <h2>Watch everywhere</h2>
+      <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+    </div>
+    <div class="feature-media">
+      <div class="tv-mock">
+        <div class="tv-screen">🖥️</div>
+        <div class="tv-bar">
+          <div class="tv-bar-title">Mohiniyattam</div>
+          <div class="tv-bar-prog"><div class="tv-bar-prog-inner" style="width:40%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="feature reverse">
+    <div class="feature-text">
+      <h2>Create profiles for kids</h2>
+      <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+    </div>
+    <div class="feature-media">
+      <div class="kids-screen">
+        <div class="kids-avatar">🦁</div>
+        <div class="kids-avatar">🐭</div>
+        <div class="kids-avatar">🦄</div>
+        <div class="kids-avatar">🐸</div>
+        <div

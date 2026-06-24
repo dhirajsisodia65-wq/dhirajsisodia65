@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .box1 {
+        background-color: black;
+        width: 100%;
+        height: 27px;
+        color: white;
+        font-size: small;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-around;
+      }
+      .cute {
+        margin-top: 8px;
+      }
+      .box2 img {
+        height: 50px;
+        width: 115px;
+      }
+      .box2 {
+        border-bottom: 2px solid rgba(240, 236, 236);
+        width: 1000px;
+        margin-left: 300px;
+        height: 50px;
+      }
+      .nute2 {
+        align-items: center;
+        margin-left: 146px;
+        margin-top: -40px;
+
+        display: flex;
+        gap: 15px;
+        font-size: small;
+        font-weight: 100;
+      }
+      .box3 {
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        padding: 7px 10px;
+        display: flex;
+        background-color: #f5f5f5;
+        margin-left: 130 px;
+        width: 150px;
+        align-items: center;
+        display: flex;
+        margin-left: 760px;
+        outline: none;
+
+        margin-top: -15px;
+      }
+      .box3 input {
+        border: none;
+        background-color: #f5f5f5;
+        width: 100px;
+        outline: none;
+      }
+      .box4 {
+        width: 66.96px;
+        height: 27.81px;
+        border-radius: 25px;
+        margin-left: 920px;
+        border: 2px solid black;
+        display: flex;
+        margin-top: -29px;
+        align-items: center;
+      }
+    
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.section-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+
+
+.section-title::before { left: 0; }
+.section-title::after  { right: 0; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-wrapper { padding: 40px 20px; }
+}
+
+.cat-card {
+  /* border-radius: 12px; */
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.cat-card .bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.08) 55%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px 14px;
+}
+
+.cat-card .label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.cat-card .sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 3px;
+}
+
+.badge-new {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e8322a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.gold{
+  width: 264px;
+
+}
+.hope{
+  align-items: center;
+  justify-content: center;
+  margin-left: 600px;
+
+}
+.hope2{
+  margin-left: 200px;
+  margin-top: 30px
+  ;
+}
+.hope3{
+  margin-left: 200px;
+  margin-right: 200px;
+  
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.footer {
+  background: #0d0d0d;
+  color: #fff;
+  padding: 40px 0 0 0;
+}
+
+/* ── Popular Searches ── */
+.footer-popular {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 32px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.footer-popular h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #3b82f6;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.footer-popular p {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.8;
+}
+
+/* ── Main Columns ── */
+.footer-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+@media (max-width: 900px) {
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-popular, .footer-main, .footer-bottom { padding-left: 20px; padding-right: 20px; }
+}
+
+.footer-col h5 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3a3a3a;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  border-bottom: 1px solid #2a2a2a;
+  padding: 9px 0;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 13.5px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+/* Contact column */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.contact-item .icon {
+  font-size: 16px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.contact-item strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.contact-item a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.contact-item a:hover { color: #fff; }
+
+/* Address */
+.footer-address {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.social-icons a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom .copyright {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.footer-bottom .copyright a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-bottom .copyright .heart {
+  color: #e74c3c;
+}
+
+.payment-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-icons span {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.payment-icons .gpay  { color: #4285f4; }
+.payment-icons .rupay { color: #f58220; }
+.payment-icons .paytm { color: #00b9f1; }
+.payment-icons .visa  { color: #1a1f71; background: #fff; }
+.payment-icons .mc    { color: #eb001b; }
+
+/* Scroll-to-top button */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  z-index: 999;
+}
+
+.scroll-top:hover { background: #333; }
+
+/* ── TABLET (768px) ── */
+@media (max-width: 768px) {
+
+  .box1 {
+    font-size: 10px;
+    padding: 0 10px;
+    justify-content: space-between;
+  }
+
+  .box2 {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 16px;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nute2 {
+    margin-left: 0;
+    margin-top: 0;
+    gap: 12px;
+  }
+
+  .box3 {
+    margin-left: 0;
+    margin-top: 0;
+    width: 160px;
+  }
+
+  .box4 {
+    margin-left: 0;
+    margin-top: 0;
+    position: static;
+  }
+
+  .section-wrapper {
+    padding: 30px 20px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hope {
+    margin-left: 20px;
+  }
+
+  .hope2 {
+    margin-left: 20px;
+  }
+
+  .hope3 {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .footer-popular,
+  .footer-bottom {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* ── MOBILE (480px) ── */
+@media (max-width: 480px) {
+
+  .box1 {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6px 12px;
+    height: auto;
+    gap: 2px;
+  }
+
+  .box2 {
+    width: 100%;
+    margin-left: 0;
+    padding: 10px 12px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .nute2 {
+    margin-left: 0;
+    margin-top: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .box3 {
+    margin-left: 0;
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .box3 input {
+    width: 100%;
+  }
+
+  .box4 {
+    margin-left: 0;
+    margin-top: 0;
+    position: static;
+  }
+
+  .section-wrapper {
+    padding: 20px 12px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .cat-card .label {
+    font-size: 12px;
+  }
+
+  .cat-card .sub {
+    font-size: 10px;
+  }
+
+  .hope {
+    margin-left: 12px;
+  }
+
+  .hope2 {
+    margin-left: 12px;
+    margin-top: 16px;
+  }
+
+  .hope3 {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    padding: 20px 12px;
+    gap: 20px;
+  }
+
+  .footer-popular,
+  .footer-bottom {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="box1">
+      <span class="cute"
+        >Hurry! Add More to Unlock Free Delivery — Ends Today!</span
+      >
+      <span class="cute">Contact Us| FAQs</span>
+    </div>
+    <div class="box2">
+      <img src="Zapvi-Logo-Dark.svg" alt="" />
+      <div class="nute2">
+        <span class="nute"> Mobile Covers</span>
+        <span class="nute">Offers</span>
+        <span class="nute">More</span>
+      </div>
+      <div class="box3">
+        <input type="text" placeholder="search" />
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <div class="box4">
+        ₹0.00
+        <i class="fa-solid fa-basket-shopping"></i>
+      </div>
+      <div
+        style="display: flex; align-items: center; padding: 2rem 0; width: 100%"
+      >
+        <!-- Left line -->
+        <div style="flex: 1; height: 1px; background: #ccc"></div>
+
+        <!-- Center box with text -->
+        <div
+          style="margin: 0 1.5rem; border: 1px solid #999; padding: 10px 28px"
+        >
+          <span
+            style="
+              font-size: 13px;
+              letter-spacing: 0.15em;
+              color: #333;
+              font-family: sans-serif;
+            "
+          >
+            EXPLORE OUR CATEGORIES
+          </span>
+        </div>
+
+        <!-- Right line -->
+        <div style="flex: 1; height: 1px; background: #ccc"></div>
+      </div>
+    </div>
+    <!-- ----griddhu rreee -->
+</head>
+<body>
+
+<div class="section-wrapper">
+
+  <div class="section-title"></div>
+
+  <div class="cat-grid">
+
+    <!-- Mobile Cover -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#2563eb,#1e3a8a);">
+       <img class="gold" src="Zapvi-Banner-2.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Mobile Cover</div>
+        <div class="sub">Printed &amp; plain designs</div>
+      </div>
+    </div>
+
+    <!-- ClearPrint Case -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#16a34a,#14532d);">
+       <img class="gold" src="Zapvi-Banner-ClearPrint-Case.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">ClearPrint Case</div>.
+        <div class="sub">Select from 900+ Designs</div>
+      </div>
+    </div>
+
+    <!-- Soft Silicone Case -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#b91c1c,#450a0a);">
+        <img class="gold" src="caseee.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Soft Silicone Case</div>
+        <div class="sub">Flexible &amp; protective</div>
+      </div>
+    </div>
+
+    <!-- Glossy Metal TPU Case -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#57534e,#1c1917);">
+        <img class="gold" src="Metal-TPU-Mobile-Case-min.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Glossy Metal TPU Case</div>
+        <div class="sub">Select from 1000+ Designs</div>
+      </div>
+    </div>
+
+    <!-- Premium Stylish Cases -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#18181b,#3f3f46);">
+        <img class="gold" src="Premium-Stylish-Cases.webp" alt="">
+      </div>
+      <div class="badge-new">NEW!</div>
+      <div class="overlay">
+        <div class="label">Premium Stylish Cases</div>
+        <div class="sub">MagSafe compatible</div>
+      </div>
+    </div>
+
+    <!-- Acrylic Wall Art -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#9ca3af,#4b5563);">
+       <img class="gold" src="acrylic-wall-art-zapvi-banner.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Acrylic Wall Art</div>
+        <div class="sub">Custom photo prints</div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#d4b896,#7c5c42);">
+        <img class="gold" src="canvas-zapvi-banner.webp" alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Canvas</div>
+        <div class="sub">Wall-ready art prints</div>
+      </div>
+    </div>
+
+    <!-- Keychain -->
+    <div class="cat-card">
+      <div class="bg" style="background: linear-gradient(135deg,#dc2626,#7f1d1d);">
+        <img class="gold" src="keychain.webp " alt="">
+      </div>
+      <div class="overlay">
+        <div class="label">Keychain</div>
+        <div class="sub">Photo &amp; custom print</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="hope">
+<h2 >Customized Mobile Cover</h2>
+</div>
+<div class="hope2">
+  <h3>Customized Mobile Covers and Cases online in Zapvi Store</h3>
+</div>
+<div class="hope3">
+  <h4>Customized Mobile Covers India: Zapvi is the most beneficial customized mobile cover printing online store at which it is easy to design custom phone cases with maximum photo printing calibre. Purchase customized mobile covers online; that's the most recent trend from India. Customized mobile back cover printing online at Zapvi meets the urge of owning photo portable cover in relief. The optimal/optimal element is the fact that habit mobile cover printing online can be found at an affordable selling price of only RS 99 using the highest printing calibre in Zapvi. Whenever you're trying to get customized phone covers India, then you want to get an excellent whole personalized instrument that eases one to look your phone cover using your own photograph/image or quotation. The Customized back protect printing is ideal for equipping to the Smartphone to defend the apparatus and provide a stylish and fashionable appearance. Zapvi delivers the customized mobile covers printing online at which it's possible to lay out your case and publish photos in your own customized Smartphone back cover. Customized mobile covers with particular photo maybe not just protect your smart phone however, in addition, enables one to flaunt your sensible persona using exceptional cover. Mobile back cover printing online India in Zapvi lets you get custom phone cases printing together with your own photo, identify, quotation, or even some other template in accordance with your demands. Customized mobile case assists you to flaunt your own hobbies, pursuits and feel of humour. Phone photo printing online helps make it exceptional within only a couple of clicks in the customization application of Zapvi Store. Therefore, if you're considering phone cover printing or customized mobile covers India afterward, Zapvi may be an excellent location for you personally. For each of the mobile Cases, we make use of the very best plastic material that presents good security to your customized phone cases. No matter the customized phone cover protects you select, Zapvi will give you extreme gratification. You may get a Phone situation online that had been categorized as having simple navigation that is comprehensible. Entirely, Zapvi established 350+ Customised phone Case types with 300+ design templates just about every.</h4>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Footer</title>
+  <link rel="stylesheet" href="footer.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<footer class="footer">
+
+  <!-- Popular Searches -->
+  <div class="footer-popular">
+    <h4>Popular Searches</h4>
+    <p>
+      Apple iPhone 12 Back Cover | Apple iPhone 13 Back Cover | Apple iPhone 14 Back Cover |
+      Apple iPhone 15 Back Cover | Apple iPhone 12 Pro Back Cover | Apple iPhone 14 Plus Back Cover |
+      Apple iPhone 13 Pro Max Back Cover | Apple iPhone 15 Pro Max Back Cover |
+      OnePlus 10 Pro (5G) Back Cover | OnePlus 11R (5G) Back Cover | OnePlus 11 (5G) Back Cover |
+      OnePlus 10R (5G) Back Cover | Samsung Galaxy S23 (5G) Back Cover |
+      Samsung Galaxy S23 Plus (5G) Back Cover | Samsung Galaxy S22 (5G) Back Cover |
+      Samsung Galaxy S21 (5G) Back Cover | Samsung Galaxy S21 Ultra Back Cover
+    </p>
+  </div>
+
+  <!-- Main 4-column section -->
+  <div class="footer-main">
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Payments &amp; Returns</a></li>
+        <li><a href="#">Printing Terms &amp; Cancellation Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Us -->
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+
+      <div class="contact-item">
+        <span class="icon">✉</span>
+        <div>
+          <strong>Email:</strong>
+          <a href="mailto:help@zapvi.in">help@zapvi.in</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="icon">✔</span>
+        <div>
+          <strong>Guaranteed Response Time</strong>
+          Within 24 to 48 Hours
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="icon">🕐</span>
+        <div>
+          <strong>Working Days/Hours:</strong>
+          Mon – Sat / 9:30AM – 6:30PM
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Service -->
+    <div class="footer-col">
+      <h5>Customer Service</h5>
+      <ul>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">Download Invoice</a></li>
+      </ul>
+    </div>
+
+    <!-- Registered Warehouse Address -->
+    <div class="footer-col">
+      <h5>Registered Warehouse Address</h5>
+      <p class="footer-address">
+        23-24 4th Floor Girivar Industrial Park, Saniya Hemad Village,
+        Near Saroli, Surat-Kadodara Road, Surat, Gujarat – 395010
+      </p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p class="copyright">
+      Copyright 2026 &copy; <a href="#">Zapvi.in</a> Made with <span class="heart">&#10084;</span> in India
+    </p>
+    <div class="payment-icons">
+      <span>amazon</span>
+      <span class="gpay">G Pay</span>
+      <span class="rupay">RuPay</span>
+      <span class="paytm">Paytm</span>
+      <span class="visa">VISA</span>
+      <span class="mc">●● MC</span>
+    </div>
+  </div>
+
+</footer>
+
+<!-- Scroll to Top -->
+<a href="#" class="scroll-top" aria-label="Scroll to top">&#8679;</a>
+
+</body>
+</html>
+
+</body>
+</html>
+    
